@@ -86,7 +86,7 @@ class Api
 
 }
 
-const user =
+const USER =
 {
     id		: 20,
     name	: 'John Dow',
@@ -94,7 +94,7 @@ const user =
     salary	: 100
 };
 
-const api_path_templates =
+const API_PATH_TEMPLATES =
 [
     "/api/items/%id%/%name%",
     "/api/items/%id%/%role%",
@@ -103,10 +103,8 @@ const api_path_templates =
 
 const api = new Api();
 
-let api_paths = api_path_templates.map((api_path_template) =>
-{
-    return api.get_api_path(user, api_path_template);
-});
+const api_paths = api.get_api_paths(USER, API_PATH_TEMPLATES);
+
 
 console.log(JSON.stringify(api_paths));
 
@@ -116,15 +114,12 @@ const expected_result = ["/api/items/20/John%20Dow","/api/items/20/QA","/api/ite
 
 /* Тесткейс с выводом ошибки
 
-const wrong_api_path_templates =
+const WRONG_API_PATH_TEMPLATES =
 [
     "/api/items/%wrong%/%123%",
     "/api/items/%id%/%role%",
     "/api/items/%id%/%salary%"
 ];
 
-let api_paths = wrong_api_path_templates.map((api_path_template) =>
-   {
-       return api.get_api_path(user, api_path_template);
-   });
+const wrong_api_paths = api.get_api_paths(USER, WRONG_API_PATH_TEMPLATES);
 */
